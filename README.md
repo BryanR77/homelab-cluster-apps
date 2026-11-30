@@ -10,7 +10,6 @@ homelab-cluster-apps/
 │   ├── diode.yaml
 │   ├── home-media-server.yaml
 │   ├── homepage.yaml
-│   ├── myspeed.yaml
 │   ├── n8n.yaml
 │   ├── netbox.yaml
 │   ├── ollama.yaml
@@ -19,7 +18,8 @@ homelab-cluster-apps/
 │   ├── paperclip.yaml
 │   ├── patchmon.yaml
 │   ├── proxcenter.yaml
-│   └── sketchlab.yaml
+│   ├── sketchlab.yaml
+│   └── speedtest-tracker.yaml
 ├── bootstrap/
 │   └── root-app.yaml              # One-time bootstrap manifest
 └── renovate.json                  # Renovate config for chart version updates
@@ -42,7 +42,6 @@ ArgoCD will then watch the `apps/` directory and automatically sync any Applicat
 | diode | [diode](https://netboxlabs.github.io/diode/charts) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `diode` |
 | home-media-server | [home-media-server](https://github.com/BryanR77/home-media-server) | [home-media-server-values](https://github.com/BryanR77/home-media-server-values) | `home-media-server` |
 | homepage | [homelab-helm-charts](https://github.com/BryanR77/homelab-helm-charts) (charts/homepage, our own wrapper around bjw-s-labs common) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `homepage` |
-| myspeed | [MySpeed](https://github.com/gnmyt/MySpeed) (raw manifests, no chart) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `myspeed` |
 | n8n | [n8n](https://n8n.io) (raw manifests, no chart — app + bundled Postgres, same pattern as proxcenter) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `n8n` |
 | netbox | [netbox-chart](https://charts.netbox.oss.netboxlabs.com/) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `netbox` |
 | ollama | [ollama-helm](https://otwld.github.io/ollama-helm/) | [ollama-values](https://github.com/BryanR77/ollama-values) | `ollama` |
@@ -52,6 +51,7 @@ ArgoCD will then watch the `apps/` directory and automatically sync any Applicat
 | patchmon | [patchmon-helm](https://github.com/BryanR77/patchmon-helm) (fork of [HellstromIT/patchmon-helm](https://github.com/HellstromIT/patchmon-helm)) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `patchmon` |
 | proxcenter | [ProxCenter Community Edition](https://github.com/adminsyspro/proxcenter-ui) (raw manifests, no chart — frontend + bundled Postgres, same pattern as vymanager) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `proxcenter` |
 | sketchlab | [Sketch Lab](https://github.com/webdevcody/sketchlab.app) (raw manifests, no chart — static nginx site, image built by [.github/workflows/sketchlab-image.yml](.github/workflows/sketchlab-image.yml)) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `sketchlab` |
+| speedtest-tracker | [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker) (raw manifests, no chart; pinned to talos-worker5 for the 10G NIC) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `speedtest-tracker` |
 
 Current versions are pinned via `targetRevision` in each `apps/*.yaml` manifest, kept up to date by Renovate — see [Version Management](#version-management).
 
@@ -62,13 +62,13 @@ Services are exposed via **Cilium Gateway API** (`homelab-gateway`, namespace: `
 | App | Hostname |
 |-----|----------|
 | homepage | `homepage.homelab.rawlinsnet.net` |
-| myspeed | `myspeed.homelab.rawlinsnet.net` |
 | n8n | `n8n.homelab.rawlinsnet.net` |
 | open-webui | `ollama.homelab.rawlinsnet.net` |
 | paperclip | `paperclip.homelab.rawlinsnet.net` |
 | patchmon | `patchmon.homelab.rawlinsnet.net`, `patchmon.rawlinsnet.net` (public, via Cloudflare Tunnel) |
 | proxcenter | `proxcenter.homelab.rawlinsnet.net` |
 | sketchlab | `sketchlab.homelab.rawlinsnet.net` |
+| speedtest-tracker | `speedtest.homelab.rawlinsnet.net` |
 
 ## Adding a New App
 
