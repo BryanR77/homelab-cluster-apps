@@ -19,7 +19,8 @@ homelab-cluster-apps/
 │   ├── patchmon.yaml
 │   ├── proxcenter.yaml
 │   ├── sketchlab.yaml
-│   └── speedtest-tracker.yaml
+│   ├── speedtest-tracker.yaml
+│   └── windmill.yaml
 ├── bootstrap/
 │   └── root-app.yaml              # One-time bootstrap manifest
 └── renovate.json                  # Renovate config for chart version updates
@@ -52,6 +53,7 @@ ArgoCD will then watch the `apps/` directory and automatically sync any Applicat
 | proxcenter | [ProxCenter Community Edition](https://github.com/adminsyspro/proxcenter-ui) (raw manifests, no chart — frontend + bundled Postgres, same pattern as vymanager) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `proxcenter` |
 | sketchlab | [Sketch Lab](https://github.com/webdevcody/sketchlab.app) (raw manifests, no chart — static nginx site, image built by [.github/workflows/sketchlab-image.yml](.github/workflows/sketchlab-image.yml)) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `sketchlab` |
 | speedtest-tracker | [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker) (raw manifests, no chart; pinned to talos-worker5 for the 10G NIC) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `speedtest-tracker` |
+| windmill | [windmill](https://windmill-labs.github.io/windmill-helm-charts/) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `windmill` |
 
 Current versions are pinned via `targetRevision` in each `apps/*.yaml` manifest, kept up to date by Renovate — see [Version Management](#version-management).
 
@@ -69,6 +71,7 @@ Services are exposed via **Cilium Gateway API** (`homelab-gateway`, namespace: `
 | proxcenter | `proxcenter.homelab.rawlinsnet.net` |
 | sketchlab | `sketchlab.homelab.rawlinsnet.net` |
 | speedtest-tracker | `speedtest.homelab.rawlinsnet.net` |
+| windmill | `windmill.homelab.rawlinsnet.net` |
 
 ## Adding a New App
 
