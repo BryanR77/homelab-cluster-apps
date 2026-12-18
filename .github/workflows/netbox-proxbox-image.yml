@@ -9,12 +9,12 @@ on:
   push:
     branches: [main]
     paths:
-      - docker/netbox-proxbox/Dockerfile
+      - docker/netbox-proxbox/**
       - apps/netbox.yaml
       - .github/workflows/netbox-proxbox-image.yml
   pull_request:
     paths:
-      - docker/netbox-proxbox/Dockerfile
+      - docker/netbox-proxbox/**
       - apps/netbox.yaml
       - .github/workflows/netbox-proxbox-image.yml
   schedule:
@@ -63,11 +63,30 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      # Pods pull with Always, so pushing an existing version tag from a PR would
+      # put unmerged changes live on the next NetBox restart. A PR only pushes a
+      # version tag that does not exist yet (a chart bump, so the image is ready
+      # when it merges); otherwise it just builds, as a check.
+      - name: Decide whether to push
+        id: push
+        env:
+          REF: ${{ env.IMAGE }}:${{ steps.version.outputs.netbox }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            echo "push=true" >> "$GITHUB_OUTPUT"
+          elif docker buildx imagetools inspect "$REF" >/dev/null 2>&1; then
+            echo "$REF already exists: build only"
+            echo "push=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$REF is new: publishing it ahead of merge"
+            echo "push=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
           context: docker/netbox-proxbox
-          push: true
+          push: ${{ steps.push.outputs.push == 'true' }}
           build-args: |
             NETBOX_VERSION=${{ steps.version.outputs.netbox }}
           # :latest only moves on main; a PR build only publishes its version tag.
