@@ -11,8 +11,6 @@ homelab-cluster-apps/
 │   ├── homepage.yaml
 │   ├── n8n.yaml
 │   ├── netbox.yaml
-│   ├── ollama.yaml
-│   ├── open-webui.yaml
 │   ├── paperclip.yaml
 │   ├── patchmon.yaml
 │   ├── proxcenter.yaml
@@ -42,8 +40,8 @@ ArgoCD will then watch the `apps/` directory and automatically sync any Applicat
 | homepage | [homelab-helm-charts](https://github.com/BryanR77/homelab-helm-charts) (charts/homepage, our own wrapper around bjw-s-labs common) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `homepage` |
 | n8n | [n8n](https://n8n.io) (raw manifests, no chart — app + bundled Postgres, same pattern as proxcenter) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `n8n` |
 | netbox | [netbox-chart](https://charts.netbox.oss.netboxlabs.com/) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `netbox` |
-| ollama | [ollama-helm](https://otwld.github.io/ollama-helm/) | [ollama-values](https://github.com/BryanR77/ollama-values) | `ollama` |
-| open-webui | [open-webui](https://helm.openwebui.com/) | [ollama-values](https://github.com/BryanR77/ollama-values) | `open-webui` |
+| ollama *(disabled, `disabled/ollama.yaml`)* | [ollama-helm](https://otwld.github.io/ollama-helm/) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `ollama` |
+| open-webui *(disabled, `disabled/open-webui.yaml`)* | [open-webui](https://helm.openwebui.com/) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `open-webui` |
 | paperclip | [paperclip](https://github.com/paperclipai/paperclip) (raw manifests, no chart — self-built image, see below) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `paperclip` |
 | patchmon | [patchmon-helm](https://github.com/BryanR77/patchmon-helm) (fork of [HellstromIT/patchmon-helm](https://github.com/HellstromIT/patchmon-helm)) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `patchmon` |
 | proxcenter | [ProxCenter Community Edition](https://github.com/adminsyspro/proxcenter-ui) (raw manifests, no chart — frontend + bundled Postgres, same pattern as vymanager) | [homelab-cluster-apps-values](https://github.com/BryanR77/homelab-cluster-apps-values) | `proxcenter` |
@@ -61,7 +59,6 @@ Services are exposed via **Cilium Gateway API** (`homelab-gateway`, namespace: `
 |-----|----------|
 | homepage | `homepage.homelab.rawlinsnet.net` |
 | n8n | `n8n.homelab.rawlinsnet.net` |
-| open-webui | `ollama.homelab.rawlinsnet.net` |
 | paperclip | `paperclip.homelab.rawlinsnet.net` |
 | patchmon | `patchmon.homelab.rawlinsnet.net`, `patchmon.rawlinsnet.net` (public, via Cloudflare Tunnel) |
 | proxcenter | `proxcenter.homelab.rawlinsnet.net` |
