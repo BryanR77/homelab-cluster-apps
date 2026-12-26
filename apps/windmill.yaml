@@ -8,7 +8,7 @@ spec:
   sources:
     - repoURL: https://windmill-labs.github.io/windmill-helm-charts/
       chart: windmill
-      targetRevision: 4.0.377
+      targetRevision: 4.0.378
       helm:
         valueFiles:
           - $values/windmill/values.yaml
